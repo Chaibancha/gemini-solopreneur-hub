@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STAFF — ตั้งทีมพนักงาน AI 4 ตำแหน่งใน Gemini Gems จากไฟล์ร้านใบเดียว | PromptCraft TH</title>
+  <meta name="description" content="สร้างคำสั่ง System Prompt แยก 4 บทบาท (แอดมินตอบแชต · แคปชัน · สรุปงาน · วางแผนโปร) ที่อ้างอิงเฉพาะข้อมูลจริงของร้าน ไม่มโนราคา">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4D3A'/%3E%3Ctext x='16' y='21' font-size='14' font-family='monospace' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EPC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark">PC</span>
+      <span>PromptCraft TH</span>
+      <span class="brand-sub">ระบบร้านค้าคนเดียวด้วย Gemini</span>
+    </a>
+    <nav class="nav-links" aria-label="หมวดคีย์เวิร์ด">
+      <a class="nav-pill" href="../../">หน้าหลัก</a>
+        <a class="nav-pill" href="../../k/order/">ORDER</a>
+        <a class="nav-pill" href="../../k/profit/">PROFIT</a>
+        <a class="nav-pill active" href="../../k/staff/">STAFF</a>
+        <a class="nav-pill" href="../../k/n8n/">N8N</a>
+        <a class="nav-pill" href="../../k/hook/">HOOK</a>
+    </nav>
+  </div>
+</header>
+  <main class="container">
+    <section class="page-hero reveal">
+      <a class="breadcrumb" href="../../">← กลับคลังรหัสทั้งหมด</a>
+      <div>
+        <span class="kicker-chip"><span class="kicker-dot"></span>รหัส: STAFF · Google Gemini Gems</span>
+        <h1>ตั้งทีมพนักงาน AI 4 ตำแหน่งใน Gemini Gems จากไฟล์ร้านใบเดียว</h1>
+        <p class="hero-lead">สร้างคำสั่ง System Prompt แยก 4 บทบาท (แอดมินตอบแชต · แคปชัน · สรุปงาน · วางแผนโปร) ที่อ้างอิงเฉพาะข้อมูลจริงของร้าน ไม่มโนราคา</p>
+      </div>
+    </section>
+
+    <section class="builder-grid reveal reveal-d1">
+      <div class="card">
+        <h2>1. กรอกข้อมูลร้านของคุณ</h2>
+        <p class="card-sub">คำสั่งฝั่งขวาจะอัปเดตสดทันทีที่พิมพ์ (ข้อมูลไม่ถูกส่งออกไปไหน รันในเบราว์เซอร์ของคุณ 100%)</p>
+        <div class="field"><label for="f-biz_type">ชื่อร้าน &amp; ธุรกิจ</label><input id="f-biz_type" type="text" data-var="biz_type" data-default="ร้านกาแฟและเบเกอรีละมุน" value="ร้านกาแฟและเบเกอรีละมุน"></div><div class="field"><label for="f-role">เลือกตำแหน่งพนักงาน AI ที่จะสร้าง</label><select id="f-role" data-var="role" data-default="แอดมินตอบแชตลูกค้า"><option value="แอดมินตอบแชตลูกค้า" selected>แอดมินตอบแชตลูกค้า</option>
+<option value="คนเขียนแคปชันขายของ 3 สไตล์">คนเขียนแคปชันขายของ 3 สไตล์</option>
+<option value="คนสรุปข้อมูลออเดอร์รายวัน (ตรวจร่วมกับ Excel)">คนสรุปข้อมูลออเดอร์รายวัน (ตรวจร่วมกับ Excel)</option>
+<option value="คนวางแผนโปรโมชันสัปดาห์หน้า (คุมส่วนลด)">คนวางแผนโปรโมชันสัปดาห์หน้า (คุมส่วนลด)</option></select></div><div class="field"><label for="f-brand_voice">ตัวอย่างน้ำเสียงร้านที่ชอบ</label><input id="f-brand_voice" type="text" data-var="brand_voice" data-default="สวัสดีค่ะ ขนมรอบใหม่พร้อมส่งทุกวัน 11 โมง สนใจกล่องไหนทักบอกได้เลยนะคะ" value="สวัสดีค่ะ ขนมรอบใหม่พร้อมส่งทุกวัน 11 โมง สนใจกล่องไหนทักบอกได้เลยนะคะ"></div><div class="field"><label for="f-max_disc">เพดานส่วนลดสูงสุดที่ห้ามเกิน</label><input id="f-max_disc" type="text" data-var="max_disc" data-default="15%" value="15%"></div>
+        <div class="notice-strip">เคล็ดลับแม่นยำ: ใช้ไฟล์เดียวชื่อ store_truth.md อัปโหลดเข้า Gemini Gems ทั้ง 4 ตัว หากเปลี่ยนราคาเมื่อไรให้อัปเดตไฟล์นั้นพร้อมกันทุก Gem</div>
+      </div>
+
+      <div class="terminal-card">
+        <div class="terminal-head">
+          <span class="terminal-title">GEMINI PROMPT · /k/staff</span>
+          <span class="terminal-badge">Zero-Hallucination ON</span>
+        </div>
+        <script type="application/json" id="prompt-template">"ช่วยเขียนคำสั่ง (System Instructions) สำหรับสร้าง Google Gemini Gem ตำแหน่ง \"{{role}}\" ให้ธุรกิจ \"{{biz_type}}\"\nเงื่อนไขการใช้งาน:\n- ยึดโทนตามตัวอย่างจริงนี้: \"{{brand_voice}}\"\n- ตอบสั้น กระชับ ไม่เกิน 3–5 บรรทัด เป็นข้อๆ อ่านง่ายบนมือถือ\n- เพดานส่วนลดสูงสุดที่เสนอได้: {{max_disc}}\n- อ้างอิงราคา สต็อก เวลาเปิดปิด และค่าส่งจากไฟล์ store_truth.md ที่แนบไว้เท่านั้น\nรูปแบบคำตอบที่ต้องการ:\n1) บล็อกคำสั่ง Gem Instructions พร้อมคัดลอกไปวาง\n2) รายการคำถามตัวอย่าง 3 ข้อเพื่อทดสอบว่า Gem ไม่มโนข้อมูลนอกไฟล์\n3) คำเตือนเฉพาะตำแหน่งนี้ (เช่น หากเป็นงานสรุปยอด ให้เตือนให้ยืนยันผลรวมด้วยสูตร Excel/Python เสมอ)\n\nกติกาควบคุมคุณภาพ (บังคับ):\n1) ตอบเฉพาะข้อมูลที่ให้ไปด้านบนเท่านั้น\n2) ห้ามเดาราคา ค่าส่ง ส่วนลด เบอร์โทร LINE หรือสรรพคุณที่ไม่ได้ระบุ\n3) หากข้อมูลไม่พอหรือไม่แน่ใจข้อไหน ให้แยกหัวข้อ 'ข้อมูลที่ต้องถามร้านเพิ่ม' บอกตรงๆ อย่าเดา\n4) ห้ามขอหรือแสดงข้อมูลส่วนบุคคลจริง (PDPA) หากพบเบอร์โทร/เลขบัตรให้เตือนให้ซ่อนก่อน"</script>
+        <pre id="prompt-output" class="prompt-output"></pre>
+        <div class="prompt-actions">
+          <button id="btn-copy-prompt" type="button" class="btn btn-accent">คัดลอกคำสั่ง Gemini</button>
+          <a class="btn btn-ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">เปิด Google Gemini ↗</a>
+        </div>
+        <p class="terminal-note">ไม่ต้องล็อกอินเว็บนี้ · คัดลอกไปวางในแชต Google Gemini หรือ Gemini Gems ได้ทันที</p>
+      </div>
+    </section>
+
+    <section class="card checklist-card reveal reveal-d2">
+      <div class="progress-head">
+        <h2>2. เช็กลิสต์ใช้งานจริง (บันทึกอัตโนมัติในเครื่องนี้)</h2>
+        <span id="checklist-count" class="progress-count">ทำไปแล้ว 0 จาก 4 ขั้น</span>
+      </div>
+      <div class="progress-track"><div id="checklist-fill" class="progress-fill"></div></div>
+      <ul class="check-list" data-checklist-key="staff">
+        <li class="check-item"><label><input type="checkbox" data-step="s1"><span>เตรียมไฟล์ข้อความ store_truth.md ใส่ราคา ค่าส่ง และเวลาเปิดปิดจริงให้ครบ</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-step="s2"><span>เลือกตำแหน่งที่ต้องการแล้วคัดลอกคำสั่งไปวางในหน้าสร้าง Gemini Gem</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-step="s3"><span>อัปโหลด store_truth.md แนบไว้เป็น Knowledge ของ Gem</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-step="s4"><span>ทดลองถามเรื่องที่ไม่มีในไฟล์ เช่น &#x27;ส่งต่างประเทศไหม&#x27; เพื่อเช็กว่า AI ตอบตรงๆ ว่าไม่รู้</span></label></li>
+      </ul>
+    </section>
+
+    <section class="upsell-box reveal reveal-d3" aria-label="ชุดไฟล์สำเร็จรูปพร้อมใช้">
+  <div class="upsell-layout">
+    <div>
+      <span class="upsell-badge">ทางลัด · ซื้อครั้งเดียวใช้ตลอดไป</span>
+      <h2>ขี้เกียจประกอบสูตรเอง? โหลดชุด ORDER Pro Kit v1.0 พร้อมใช้ทันที</h2>
+      <p class="upsell-sub">หยุดเสียเวลาก๊อปวางหรือบวกเลขผิดในแชต AI — ใช้ไฟล์ Excel สูตรจริงคู่กับตัวซ่อนข้อมูล PDPA ออฟไลน์ได้ใน 5 นาที</p>
+      <ul class="upsell-list">
+        <li><strong>Excel รวมออเดอร์ 4 ชีต สูตรอัตโนมัติ 100%:</strong> แยกช่องทาง Shopee / TikTok / LINE / FB, คำนวณค่า GP และสร้างข้อความทวงยอดสุภาพให้อัตโนมัติ</li>
+        <li><strong>เว็บแอปออฟไลน์ซ่อน PDPA ไฟล์เดียว:</strong> ปิดบังเบอร์โทร/เลขบัตร/ที่อยู่ลูกค้าก่อนส่งเข้า Gemini แล้วแปลงผลกลับเป็น CSV เปิด Excel ได้ทันที</li>
+        <li><strong>คู่มือ 4 พนักงาน AI (Gemini Gems):</strong> พร้อมแม่แบบไฟล์ความจริงร้าน <code>store_truth_template.md</code></li>
+        <li><strong>QuickStart Guide (PDF ภาษาไทย):</strong> อ่านจบพร้อมเปิดใช้จริงใน 5 นาที</li>
+      </ul>
+    </div>
+    <div class="upsell-cta-panel">
+      <div class="price-row">
+        <span class="price-main">$12</span>
+        <span class="price-thb">(~฿390)</span>
+      </div>
+      <div class="price-note">จ่ายครั้งเดียว · ไม่มีรายเดือน · ส่งไฟล์อัตโนมัติ</div>
+      <button type="button" class="btn btn-accent" data-product-buy="order_pack_v1">ดาวน์โหลด ORDER Pro Kit</button>
+      
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <span>PromptCraft TH — คลังเครื่องมือ Gemini ฟรี + ชุดไฟล์พร้อมใช้สำหรับร้านค้าและ Solopreneur ไทย</span>
+    <span><a href="../../">กลับหน้าหลัก</a> · <a href="https://fastwork.com/th/user/jjqf3c?tab=services" target="_blank" rel="noopener noreferrer">บริการติดตั้งระบบ (Fastwork)</a></span>
+  </div>
+</footer>
+  <div id="product-preview-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-prod-title">
+  <div class="modal-card">
+    <h3 id="modal-prod-title">ORDER Pro Kit v1.0</h3>
+    <p id="modal-prod-summary">ชุดไฟล์พร้อมใช้ประกอบด้วย Excel สูตรอัตโนมัติ, เครื่องมือ PDPA ออฟไลน์, 4 Gemini Gems และคู่มือ PDF</p>
+    <p><strong>วิธีรับไฟล์ทันที:</strong> เมื่อตั้งค่าลิงก์ Gumroad ใน <code>products_config.js</code> ปุ่มนี้จะเปิดหน้าตัดบัตรและดาวน์โหลดอัตโนมัติ 24 ชม. ทันที</p>
+    <div class="modal-actions">
+      <a id="modal-fastwork-link" class="btn btn-accent" href="https://fastwork.com/th/user/jjqf3c?tab=services" target="_blank" rel="noopener noreferrer">ทักรับไฟล์ / จ้างปรับเฉพาะร้านที่ Fastwork</a>
+      <button id="btn-close-modal" type="button" class="btn btn-ghost">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>
+  <script src="../../assets/products_config.js"></script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

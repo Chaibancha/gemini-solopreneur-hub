@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N8N — ออกแบบผังระบบอัตโนมัติ n8n + Gemini ลดงานซ้ำในร้านค้าออนไลน์ | PromptCraft TH</title>
+  <meta name="description" content="บอกงานซ้ำที่กินเวลาทุกวัน ให้ Gemini แตกเป็นผัง Node ของ n8n พร้อมจุดเช็กข้อผิดพลาด และจุดที่ควรให้คนตรวจอนุมัติก่อนส่งออก">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4D3A'/%3E%3Ctext x='16' y='21' font-size='14' font-family='monospace' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EPC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark">PC</span>
+      <span>PromptCraft TH</span>
+      <span class="brand-sub">ระบบร้านค้าคนเดียวด้วย Gemini</span>
+    </a>
+    <nav class="nav-links" aria-label="หมวดคีย์เวิร์ด">
+      <a class="nav-pill" href="../../">หน้าหลัก</a>
+        <a class="nav-pill" href="../../k/order/">ORDER</a>
+        <a class="nav-pill" href="../../k/profit/">PROFIT</a>
+        <a class="nav-pill" href="../../k/staff/">STAFF</a>
+        <a class="nav-pill active" href="../../k/n8n/">N8N</a>
+        <a class="nav-pill" href="../../k/hook/">HOOK</a>
+    </nav>
+  </div>
+</header>
+  <main class="container">
+    <section class="page-hero reveal">
+      <a class="breadcrumb" href="../../">← กลับคลังรหัสทั้งหมด</a>
+      <div>
+        <span class="kicker-chip"><span class="kicker-dot"></span>รหัส: N8N · Automation 24 ชม.</span>
+        <h1>ออกแบบผังระบบอัตโนมัติ n8n + Gemini ลดงานซ้ำในร้านค้าออนไลน์</h1>
+        <p class="hero-lead">บอกงานซ้ำที่กินเวลาทุกวัน ให้ Gemini แตกเป็นผัง Node ของ n8n พร้อมจุดเช็กข้อผิดพลาด และจุดที่ควรให้คนตรวจอนุมัติก่อนส่งออก</p>
+      </div>
+    </section>
+
+    <section class="builder-grid reveal reveal-d1">
+      <div class="card">
+        <h2>1. กรอกข้อมูลร้านของคุณ</h2>
+        <p class="card-sub">คำสั่งฝั่งขวาจะอัปเดตสดทันทีที่พิมพ์ (ข้อมูลไม่ถูกส่งออกไปไหน รันในเบราว์เซอร์ของคุณ 100%)</p>
+        <div class="field"><label for="f-pain_task">งานซ้ำที่อยากให้ทำอัตโนมัติ</label><input id="f-pain_task" type="text" data-var="pain_task" data-default="รับออเดอร์จาก LINE/ฟอร์ม → บันทึกลง Google Sheets → ส่งสรุปยอดเข้า Telegram ทุก 20:00 น." value="รับออเดอร์จาก LINE/ฟอร์ม → บันทึกลง Google Sheets → ส่งสรุปยอดเข้า Telegram ทุก 20:00 น."></div><div class="field"><label for="f-apps">แอปที่ร้านใช้อยู่แล้ว</label><input id="f-apps" type="text" data-var="apps" data-default="Google Sheets, Gmail, LINE OA, Telegram" value="Google Sheets, Gmail, LINE OA, Telegram"></div><div class="field"><label for="f-volume">ปริมาณงานโดยประมาณต่อวัน</label><input id="f-volume" type="text" data-var="volume" data-default="30–80 ออเดอร์/วัน" value="30–80 ออเดอร์/วัน"></div><div class="field"><label for="f-human_gate">จุดที่อยากให้คนตรวจเองก่อนเสมอ</label><input id="f-human_gate" type="text" data-var="human_gate" data-default="ตรวจสลิปโอนเงินจริง และอนุมัติข้อความคืนเงิน" value="ตรวจสลิปโอนเงินจริง และอนุมัติข้อความคืนเงิน"></div>
+        <div class="notice-strip">ความปลอดภัย: ห้ามวาง API Key, Webhook Secret หรือรหัสผ่านจริงลงในแชต AI ใช้ชื่อตัวแปร Placeholder แทนเสมอ</div>
+      </div>
+
+      <div class="terminal-card">
+        <div class="terminal-head">
+          <span class="terminal-title">GEMINI PROMPT · /k/n8n</span>
+          <span class="terminal-badge">Zero-Hallucination ON</span>
+        </div>
+        <script type="application/json" id="prompt-template">"คนอ่าน/ผู้ใช้คือ เจ้าของร้านออนไลน์ที่อยากลดงานซ้ำโดยใช้ n8n + Google Gemini\nนำไปใช้ที่ ระบบหลังบ้านร้านค้าเพื่อออกแบบ Workflow ที่เสถียรและไม่เผา Token เกินจำเป็น\nข้อมูลงาน:\n- งานซ้ำ: {{pain_task}}\n- แอปที่ใช้: {{apps}}\n- ปริมาณงาน: {{volume}}\n- จุดที่คนต้องตรวจเอง (Human Gate): {{human_gate}}\nรูปแบบคำตอบ:\n1) ตารางลำดับ Node ของ n8n: ลำดับ | ชื่อ Node | แอป/เครื่องมือ | ทำหน้าที่อะไร (ระบุชัดว่าจุดไหนใช้สูตร/โค้ดธรรมดา จุดไหนค่อยใช้ Gemini)\n2) วิธีกันพลาด 3 ข้อ (เช่น กันข้อมูลซ้ำ, แจ้งเตือนเมื่อ Node พัง, การสำรองไฟล์)\n3) งานชิ้นแรกที่ควรสร้างและทดสอบจบใน 30 นาที\n\nกติกาควบคุมคุณภาพ (บังคับ):\n1) ตอบเฉพาะข้อมูลที่ให้ไปด้านบนเท่านั้น\n2) ห้ามเดาราคา ค่าส่ง ส่วนลด เบอร์โทร LINE หรือสรรพคุณที่ไม่ได้ระบุ\n3) หากข้อมูลไม่พอหรือไม่แน่ใจข้อไหน ให้แยกหัวข้อ 'ข้อมูลที่ต้องถามร้านเพิ่ม' บอกตรงๆ อย่าเดา\n4) ห้ามขอหรือแสดงข้อมูลส่วนบุคคลจริง (PDPA) หากพบเบอร์โทร/เลขบัตรให้เตือนให้ซ่อนก่อน"</script>
+        <pre id="prompt-output" class="prompt-output"></pre>
+        <div class="prompt-actions">
+          <button id="btn-copy-prompt" type="button" class="btn btn-accent">คัดลอกคำสั่ง Gemini</button>
+          <a class="btn btn-ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">เปิด Google Gemini ↗</a>
+        </div>
+        <p class="terminal-note">ไม่ต้องล็อกอินเว็บนี้ · คัดลอกไปวางในแชต Google Gemini หรือ Gemini Gems ได้ทันที</p>
+      </div>
+    </section>
+
+    <section class="card checklist-card reveal reveal-d2">
+      <div class="progress-head">
+        <h2>2. เช็กลิสต์ใช้งานจริง (บันทึกอัตโนมัติในเครื่องนี้)</h2>
+        <span id="checklist-count" class="progress-count">ทำไปแล้ว 0 จาก 4 ขั้น</span>
+      </div>
+      <div class="progress-track"><div id="checklist-fill" class="progress-fill"></div></div>
+      <ul class="check-list" data-checklist-key="n8n">
+        <li class="check-item"><label><input type="checkbox" data-step="s1"><span>เลือกงานซ้ำแค่ 1 เส้นทางที่กินเวลามากที่สุดก่อน</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-step="s2"><span>ให้ Gemini ออกแบบตาราง Node โดยแยกงานคำนวณไปใช้ Code/Sheets แทน LLM</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-step="s3"><span>ทดลองสร้างบน n8n ในเครื่องด้วยข้อมูลจำลองก่อนต่อของจริง</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-step="s4"><span>ต้องการไฟล์ Excel/Sheets พร้อมใช้ก่อน? กดดูชุด ORDER Pro Kit ด้านล่าง หรือจ้างติดตั้งครบระบบผ่าน Fastwork</span></label></li>
+      </ul>
+    </section>
+
+    <section class="upsell-box reveal reveal-d3" aria-label="ชุดไฟล์สำเร็จรูปพร้อมใช้">
+  <div class="upsell-layout">
+    <div>
+      <span class="upsell-badge">ทางลัด · ซื้อครั้งเดียวใช้ตลอดไป</span>
+      <h2>ขี้เกียจประกอบสูตรเอง? โหลดชุด ORDER Pro Kit v1.0 พร้อมใช้ทันที</h2>
+      <p class="upsell-sub">หยุดเสียเวลาก๊อปวางหรือบวกเลขผิดในแชต AI — ใช้ไฟล์ Excel สูตรจริงคู่กับตัวซ่อนข้อมูล PDPA ออฟไลน์ได้ใน 5 นาที</p>
+      <ul class="upsell-list">
+        <li><strong>Excel รวมออเดอร์ 4 ชีต สูตรอัตโนมัติ 100%:</strong> แยกช่องทาง Shopee / TikTok / LINE / FB, คำนวณค่า GP และสร้างข้อความทวงยอดสุภาพให้อัตโนมัติ</li>
+        <li><strong>เว็บแอปออฟไลน์ซ่อน PDPA ไฟล์เดียว:</strong> ปิดบังเบอร์โทร/เลขบัตร/ที่อยู่ลูกค้าก่อนส่งเข้า Gemini แล้วแปลงผลกลับเป็น CSV เปิด Excel ได้ทันที</li>
+        <li><strong>คู่มือ 4 พนักงาน AI (Gemini Gems):</strong> พร้อมแม่แบบไฟล์ความจริงร้าน <code>store_truth_template.md</code></li>
+        <li><strong>QuickStart Guide (PDF ภาษาไทย):</strong> อ่านจบพร้อมเปิดใช้จริงใน 5 นาที</li>
+      </ul>
+    </div>
+    <div class="upsell-cta-panel">
+      <div class="price-row">
+        <span class="price-main">$12</span>
+        <span class="price-thb">(~฿390)</span>
+      </div>
+      <div class="price-note">จ่ายครั้งเดียว · ไม่มีรายเดือน · ส่งไฟล์อัตโนมัติ</div>
+      <button type="button" class="btn btn-accent" data-product-buy="order_pack_v1">ดาวน์โหลด ORDER Pro Kit</button>
+      <a class="upsell-secondary" href="https://fastwork.com/th/user/jjqf3c?tab=services" target="_blank" rel="noopener noreferrer">จ้างติดตั้งระบบ n8n พร้อมใช้ให้ทั้งร้าน (Fastwork)</a>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <span>PromptCraft TH — คลังเครื่องมือ Gemini ฟรี + ชุดไฟล์พร้อมใช้สำหรับร้านค้าและ Solopreneur ไทย</span>
+    <span><a href="../../">กลับหน้าหลัก</a> · <a href="https://fastwork.com/th/user/jjqf3c?tab=services" target="_blank" rel="noopener noreferrer">บริการติดตั้งระบบ (Fastwork)</a></span>
+  </div>
+</footer>
+  <div id="product-preview-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-prod-title">
+  <div class="modal-card">
+    <h3 id="modal-prod-title">ORDER Pro Kit v1.0</h3>
+    <p id="modal-prod-summary">ชุดไฟล์พร้อมใช้ประกอบด้วย Excel สูตรอัตโนมัติ, เครื่องมือ PDPA ออฟไลน์, 4 Gemini Gems และคู่มือ PDF</p>
+    <p><strong>วิธีรับไฟล์ทันที:</strong> เมื่อตั้งค่าลิงก์ Gumroad ใน <code>products_config.js</code> ปุ่มนี้จะเปิดหน้าตัดบัตรและดาวน์โหลดอัตโนมัติ 24 ชม. ทันที</p>
+    <div class="modal-actions">
+      <a id="modal-fastwork-link" class="btn btn-accent" href="https://fastwork.com/th/user/jjqf3c?tab=services" target="_blank" rel="noopener noreferrer">ทักรับไฟล์ / จ้างปรับเฉพาะร้านที่ Fastwork</a>
+      <button id="btn-close-modal" type="button" class="btn btn-ghost">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>
+  <script src="../../assets/products_config.js"></script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

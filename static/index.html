@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptCraft TH — คลังคำสั่ง Gemini ฟรี & ชุดไฟล์พร้อมใช้สำหรับร้านค้า</title>
+  <meta name="description" content="พิมพ์รหัสจากคลิปเพื่อรับเครื่องมือประกอบคำสั่ง Gemini แบบเติมคำฟรี พร้อมชุดไฟล์ Excel สูตรจริงและเครื่องมือ PDPA ออฟไลน์">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4D3A'/%3E%3Ctext x='16' y='21' font-size='14' font-family='monospace' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EPC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark">PC</span>
+      <span>PromptCraft TH</span>
+      <span class="brand-sub">ระบบร้านค้าคนเดียวด้วย Gemini</span>
+    </a>
+    <nav class="nav-links" aria-label="หมวดคีย์เวิร์ด">
+      <a class="nav-pill active" href="./">หน้าหลัก</a>
+        <a class="nav-pill" href="./k/order/">ORDER</a>
+        <a class="nav-pill" href="./k/profit/">PROFIT</a>
+        <a class="nav-pill" href="./k/staff/">STAFF</a>
+        <a class="nav-pill" href="./k/n8n/">N8N</a>
+        <a class="nav-pill" href="./k/hook/">HOOK</a>
+    </nav>
+  </div>
+</header>
+  <main class="container">
+    <section class="hero reveal">
+      <div class="hero-layout">
+        <div>
+          <span class="kicker-chip"><span class="kicker-dot"></span>GEMINI SOLOPRENEUR HUB · ฟรีไม่ต้องล็อกอิน</span>
+          <h1>เปลี่ยนแชตและงานซ้ำร้านค้า ให้จบด้วย Gemini และไฟล์สูตรจริง</h1>
+          <p class="hero-lead">เลือกหมวดหรือพิมพ์รหัสที่เห็นในคลิป เพื่อกรอกข้อมูลร้านของคุณและคัดลอกคำสั่ง Gemini ที่กันอาการมโนราคา/ข้อมูลผิดได้ทันที — หรือข้ามไปโหลดชุดไฟล์ Excel สำเร็จรูปพร้อมใช้ได้เลย</p>
+        </div>
+        <div class="lookup-panel reveal reveal-d1">
+          <form id="keyword-lookup-form" data-root-prefix="./">
+            <label class="lookup-label" for="keyword-input">พิมพ์รหัสจากคลิป (เช่น ORDER, PROFIT, STAFF)</label>
+            <div class="lookup-row">
+              <input id="keyword-input" class="lookup-input" type="text" placeholder="ORDER" autocomplete="off">
+              <button type="submit" class="btn btn-accent">เปิดชุดคำสั่ง</button>
+            </div>
+            <div class="lookup-quick">
+              <span>รหัสพร้อมใช้:</span>
+              <a class="code-chip" href="./k/order/">ORDER</a>
+              <a class="code-chip" href="./k/profit/">PROFIT</a>
+              <a class="code-chip" href="./k/staff/">STAFF</a>
+              <a class="code-chip" href="./k/n8n/">N8N</a>
+              <a class="code-chip" href="./k/hook/">HOOK</a>
+            </div>
+            <p id="keyword-feedback" class="lookup-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal reveal-d2">
+      <div class="section-head">
+        <h2 class="section-title">คลังเครื่องมือสร้างคำสั่ง Gemini ฟรี (5 ชุดหลัก)</h2>
+        <p class="section-note">ฝัง 5 กฎ Zero-Hallucination และคำเตือน PDPA ในทุกชุด</p>
+      </div>
+      <div class="pack-grid">
+        <a class="pack-card" href="./k/order/">
+        <div class="pack-top">
+          <span class="pack-code">ORDER</span>
+          <span class="pack-tag">ขายดี · ประหยัดเวลาสุด</span>
+        </div>
+        <h3>แปลงแชตทั้งวันเป็นตารางออเดอร์ &amp; ข้อความทวงยอดสุภาพ</h3>
+        <p>วางแชตลูกค้าที่ลบเบอร์โทร/ที่อยู่แล้ว ให้ Gemini จัดตารางลูกค้า · สินค้า · จำนวน · ยอดเงิน · สถานะโอน และร่างข้อความทวงยอดแบบสุภาพ</p>
+        <span class="pack-foot">เปิดเครื่องมือกรอกคำสั่งฟรี →</span>
+      </a><a class="pack-card" href="./k/profit/">
+        <div class="pack-top">
+          <span class="pack-code">PROFIT</span>
+          <span class="pack-tag">กันขาดทุนค่า GP</span>
+        </div>
+        <h3>ตั้งราคาขาย 3 ระดับ &amp; เช็กจุดคุ้มทุนหลังหักค่า GP แพลตฟอร์ม</h3>
+        <p>กรอกต้นทุนสินค้า ค่าแพ็ก ค่าส่ง และค่าธรรมเนียม Shopee / TikTok Shop ให้ Gemini ออกตารางราคา 3 ระดับพร้อมเตือนจุดขายขาดทุนแฝง</p>
+        <span class="pack-foot">เปิดเครื่องมือกรอกคำสั่งฟรี →</span>
+      </a><a class="pack-card" href="./k/staff/">
+        <div class="pack-top">
+          <span class="pack-code">STAFF</span>
+          <span class="pack-tag">Google Gemini Gems</span>
+        </div>
+        <h3>ตั้งทีมพนักงาน AI 4 ตำแหน่งใน Gemini Gems จากไฟล์ร้านใบเดียว</h3>
+        <p>สร้างคำสั่ง System Prompt แยก 4 บทบาท (แอดมินตอบแชต · แคปชัน · สรุปงาน · วางแผนโปร) ที่อ้างอิงเฉพาะข้อมูลจริงของร้าน ไม่มโนราคา</p>
+        <span class="pack-foot">เปิดเครื่องมือกรอกคำสั่งฟรี →</span>
+      </a><a class="pack-card" href="./k/n8n/">
+        <div class="pack-top">
+          <span class="pack-code">N8N</span>
+          <span class="pack-tag">Automation 24 ชม.</span>
+        </div>
+        <h3>ออกแบบผังระบบอัตโนมัติ n8n + Gemini ลดงานซ้ำในร้านค้าออนไลน์</h3>
+        <p>บอกงานซ้ำที่กินเวลาทุกวัน ให้ Gemini แตกเป็นผัง Node ของ n8n พร้อมจุดเช็กข้อผิดพลาด และจุดที่ควรให้คนตรวจอนุมัติก่อนส่งออก</p>
+        <span class="pack-foot">เปิดเครื่องมือกรอกคำสั่งฟรี →</span>
+      </a><a class="pack-card" href="./k/hook/">
+        <div class="pack-top">
+          <span class="pack-code">HOOK</span>
+          <span class="pack-tag">7 กฎไวรัล</span>
+        </div>
+        <h3>ตรวจสคริปต์คลิปขายของ &amp; สร้าง 10 พาดหัว Hook หยุดนิ้ว</h3>
+        <p>ใช้โครงสร้าง 7 กฎเช็กก่อนโพสต์ (ตัวเลขประโยคแรก · ล็อกข้อ 1 🔒 · ไม่แจกเต็มในแคปชัน) เพื่อเปลี่ยนคลิปธรรมดาให้คนหยุดดูและคอมเมนต์</p>
+        <span class="pack-foot">เปิดเครื่องมือกรอกคำสั่งฟรี →</span>
+      </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">หลักการออกแบบที่ทำให้ระบบนี้ต่างจากแชต AI ทั่วไป</h2>
+      </div>
+      <div class="truth-grid">
+        <div class="truth-card">
+          <strong>1. ห้ามให้ AI บวกเลขแทนสูตรจริง</strong>
+          <span>ใช้ Gemini สรุปข้อความและร่างแชต แต่แยกงานรวมยอด/ค่า GP/กำไรสุทธิให้ Excel หรือ Python คำนวณ 100%</span>
+        </div>
+        <div class="truth-card">
+          <strong>2. เกราะกันข้อมูลลูกค้าหลุด (PDPA)</strong>
+          <span>ลบชื่อจริง เบอร์โทร เลขบัตร และที่อยู่ก่อนส่งแชตให้ AI ทุกครั้งด้วยตัวซ่อนออฟไลน์ในเบราว์เซอร์</span>
+        </div>
+        <div class="truth-card">
+          <strong>3. Zero-Hallucination ฝังในทุกคำสั่ง</strong>
+          <span>บังคับ AI ตอบเฉพาะข้อมูลที่มีในไฟล์ร้าน หากไม่รู้ให้ถามเพิ่มแทนการแต่งราคาหรือเงื่อนไขส่งของเอง</span>
+        </div>
+        <div class="truth-card">
+          <strong>4. ไม่ผูกค่าเช่ารายเดือนเพิ่ม</strong>
+          <span>รันได้บนบัญชี Google Gemini ที่ใช้งานอยู่แล้ว คู่กับไฟล์ Excel และ Google Sheets มาตรฐาน</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="upsell-box reveal reveal-d3" aria-label="ชุดไฟล์สำเร็จรูปพร้อมใช้">
+  <div class="upsell-layout">
+    <div>
+      <span class="upsell-badge">ทางลัด · ซื้อครั้งเดียวใช้ตลอดไป</span>
+      <h2>ขี้เกียจประกอบสูตรเอง? โหลดชุด ORDER Pro Kit v1.0 พร้อมใช้ทันที</h2>
+      <p class="upsell-sub">หยุดเสียเวลาก๊อปวางหรือบวกเลขผิดในแชต AI — ใช้ไฟล์ Excel สูตรจริงคู่กับตัวซ่อนข้อมูล PDPA ออฟไลน์ได้ใน 5 นาที</p>
+      <ul class="upsell-list">
+        <li><strong>Excel รวมออเดอร์ 4 ชีต สูตรอัตโนมัติ 100%:</strong> แยกช่องทาง Shopee / TikTok / LINE / FB, คำนวณค่า GP และสร้างข้อความทวงยอดสุภาพให้อัตโนมัติ</li>
+        <li><strong>เว็บแอปออฟไลน์ซ่อน PDPA ไฟล์เดียว:</strong> ปิดบังเบอร์โทร/เลขบัตร/ที่อยู่ลูกค้าก่อนส่งเข้า Gemini แล้วแปลงผลกลับเป็น CSV เปิด Excel ได้ทันที</li>
+        <li><strong>คู่มือ 4 พนักงาน AI (Gemini Gems):</strong> พร้อมแม่แบบไฟล์ความจริงร้าน <code>store_truth_template.md</code></li>
+        <li><strong>QuickStart Guide (PDF ภาษาไทย):</strong> อ่านจบพร้อมเปิดใช้จริงใน 5 นาที</li>
+      </ul>
+    </div>
+    <div class="upsell-cta-panel">
+      <div class="price-row">
+        <span class="price-main">$12</span>
+        <span class="price-thb">(~฿390)</span>
+      </div>
+      <div class="price-note">จ่ายครั้งเดียว · ไม่มีรายเดือน · ส่งไฟล์อัตโนมัติ</div>
+      <button type="button" class="btn btn-accent" data-product-buy="order_pack_v1">ดาวน์โหลด ORDER Pro Kit</button>
+      
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <span>PromptCraft TH — คลังเครื่องมือ Gemini ฟรี + ชุดไฟล์พร้อมใช้สำหรับร้านค้าและ Solopreneur ไทย</span>
+    <span><a href="./">กลับหน้าหลัก</a> · <a href="https://fastwork.com/th/user/jjqf3c?tab=services" target="_blank" rel="noopener noreferrer">บริการติดตั้งระบบ (Fastwork)</a></span>
+  </div>
+</footer>
+  <div id="product-preview-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-prod-title">
+  <div class="modal-card">
+    <h3 id="modal-prod-title">ORDER Pro Kit v1.0</h3>
+    <p id="modal-prod-summary">ชุดไฟล์พร้อมใช้ประกอบด้วย Excel สูตรอัตโนมัติ, เครื่องมือ PDPA ออฟไลน์, 4 Gemini Gems และคู่มือ PDF</p>
+    <p><strong>วิธีรับไฟล์ทันที:</strong> เมื่อตั้งค่าลิงก์ Gumroad ใน <code>products_config.js</code> ปุ่มนี้จะเปิดหน้าตัดบัตรและดาวน์โหลดอัตโนมัติ 24 ชม. ทันที</p>
+    <div class="modal-actions">
+      <a id="modal-fastwork-link" class="btn btn-accent" href="https://fastwork.com/th/user/jjqf3c?tab=services" target="_blank" rel="noopener noreferrer">ทักรับไฟล์ / จ้างปรับเฉพาะร้านที่ Fastwork</a>
+      <button id="btn-close-modal" type="button" class="btn btn-ghost">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>
+  <script src="./assets/products_config.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
